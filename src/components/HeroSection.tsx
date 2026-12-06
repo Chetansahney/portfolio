@@ -6,9 +6,9 @@ import { heroPortrait, profile } from '../lib/data';
 
 const nav = [
   { label: 'About', href: '#about' },
+  { label: 'Open Source', href: '#open-source' },
   { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
-  { label: 'Open Source', href: '#open-source' },
   { label: 'Contact', href: '#contact' },
 ];
 

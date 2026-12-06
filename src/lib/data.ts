@@ -278,10 +278,10 @@ export const projects: Project[] = [
   },
   {
     name: 'Graphite',
-    category: 'Open Source / GSoC',
+    category: 'Google Summer of Code 2026',
     blurb:
-      'A Rust and WebAssembly 2D content-creation suite where I work on editor internals. A Marching Ants selection algorithm implemented from first principles, 30% better allocation efficiency after memory profiling, and 40% wider regression coverage in CI.',
-    metrics: ['Marching Ants from scratch', '+30% allocation efficiency', '+40% CI coverage', 'Rust to Wasm'],
+      'My Google Summer of Code 2026 project. Graphite is a Rust and WebAssembly 2D content-creation suite, and I work on its editor internals. A Marching Ants selection algorithm implemented from first principles, 30% better allocation efficiency after memory profiling, and 40% wider regression coverage in CI.',
+    metrics: ['GSoC 2026', 'Marching Ants from scratch', '+30% allocation efficiency', '+40% CI coverage', 'Rust to Wasm'],
     live: 'https://graphite.rs/',
     repo: 'https://github.com/GraphiteEditor/Graphite',
     col1: ['/projects/gr-1.jpg', '/projects/gr-3.jpg'],
@@ -357,6 +357,18 @@ export const stats = [
 /* Open source: merged upstream pull requests, newest first. Refresh with
    gh search prs --author Chetansahney --merged */
 export type Contribution = { repo: string; title: string; href: string; date: string };
+
+/* Display name and homepage for each upstream project */
+export const projectInfo: Record<string, { name: string; href: string }> = {
+  'lance-format/lance': { name: 'Lance', href: 'https://github.com/lance-format/lance' },
+  'statsmodels/statsmodels': { name: 'statsmodels', href: 'https://github.com/statsmodels/statsmodels' },
+  'sktime/sktime': { name: 'sktime', href: 'https://github.com/sktime/sktime' },
+  'pandas-dev/pandas': { name: 'pandas', href: 'https://github.com/pandas-dev/pandas' },
+  'sktime/pytorch-forecasting': { name: 'pytorch-forecasting', href: 'https://github.com/sktime/pytorch-forecasting' },
+  'tslearn-team/tslearn': { name: 'tslearn', href: 'https://github.com/tslearn-team/tslearn' },
+  'scikit-learn-contrib/category_encoders': { name: 'category_encoders', href: 'https://github.com/scikit-learn-contrib/category_encoders' },
+  'holoviz/holoviews': { name: 'HoloViews', href: 'https://github.com/holoviz/holoviews' },
+};
 
 export const merged: Contribution[] = [
   { repo: 'lance-format/lance', title: 'Reject null take indices with a clear error', href: 'https://github.com/lance-format/lance/pull/11941', date: 'Dec 2026' },

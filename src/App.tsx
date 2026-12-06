@@ -17,11 +17,11 @@ export default function App() {
       <MarqueeSection />
       <AboutSection />
       <StatsSection />
+      <OpenSourceSection />
       <ExperienceSection />
       <SkillsSection />
       <ExpertiseSection />
       <ProjectsSection />
-      <OpenSourceSection />
       <AchievementsSection />
       <ContactSection />
     </main>
