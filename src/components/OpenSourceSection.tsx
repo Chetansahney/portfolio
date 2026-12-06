@@ -39,7 +39,7 @@ export default function OpenSourceSection() {
           className="mx-auto mt-6 max-w-2xl text-center font-light leading-relaxed text-[#D7E2EA]/55"
           style={{ fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)' }}
         >
-          {merged.length} pull requests merged upstream across {groups.length} projects. Bug fixes
+          Pull requests merged upstream across {groups.length} projects. Bug fixes
           with regression tests, found by reading library internals and checking them against the
           docs.
         </p>

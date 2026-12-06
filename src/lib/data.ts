@@ -300,7 +300,7 @@ export const achievements = [
     logo: '/logos/cern-hsf.png',
     pad: 'p-2',
     label: 'Merged upstream in open source',
-    note: '17 pull requests merged across Lance, pandas, statsmodels, sktime, pytorch-forecasting, tslearn, category_encoders and HoloViews, with more in review at Apache Arrow, DataFusion and CPython.',
+    note: 'Pull requests merged across Lance, pandas, statsmodels, sktime, pytorch-forecasting, tslearn, category_encoders and HoloViews, with more in review at Apache Arrow, DataFusion and CPython.',
   },
 ];
 
@@ -349,7 +349,7 @@ export const contestNote =
 
 export const stats = [
   { value: '8.86', label: 'CGPA, Maths & Computing at BIT Mesra' },
-  { value: '17', label: 'Pull requests merged across 8 open-source projects' },
+  { value: '8', label: 'Open-source projects with merged pull requests' },
   { value: 'GSoC', label: 'Contributor in 2025 and 2026' },
   { value: '38s', label: 'Regional failover across 4 Kubernetes clusters' },
 ];
