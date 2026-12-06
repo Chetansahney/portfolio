@@ -8,6 +8,7 @@ const nav = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
+  { label: 'Open Source', href: '#open-source' },
   { label: 'Contact', href: '#contact' },
 ];
 

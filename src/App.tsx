@@ -6,6 +6,7 @@ import ExperienceSection from './components/ExperienceSection';
 import SkillsSection from './components/SkillsSection';
 import ExpertiseSection from './components/ExpertiseSection';
 import ProjectsSection from './components/ProjectsSection';
+import OpenSourceSection from './components/OpenSourceSection';
 import AchievementsSection from './components/AchievementsSection';
 import ContactSection from './components/ContactSection';
 
@@ -20,6 +21,7 @@ export default function App() {
       <SkillsSection />
       <ExpertiseSection />
       <ProjectsSection />
+      <OpenSourceSection />
       <AchievementsSection />
       <ContactSection />
     </main>

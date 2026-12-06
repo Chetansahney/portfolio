@@ -7,7 +7,7 @@ export const profile = {
   location: 'Delhi, India',
   email: 'chetansahney19@gmail.com',
   about:
-    'I build software systems. The backends, real-time layers and data pipelines that products actually run on. Services for autonomous robot fleets, recommendation engines over real transaction data, and Rust internals shipped through Google Summer of Code. Mathematics and Computing at BIT Mesra. If it has to hold up under load, I want to be the one who built it.',
+    'I build software systems. The backends, real-time layers, cloud infrastructure and data pipelines that products actually run on. Services for autonomous robot fleets, a ticket tracker running across AWS and Azure with automatic failover, and bug fixes merged into Lance, pandas, statsmodels and sktime. Mathematics and Computing at BIT Mesra. If it has to hold up under load, I want to be the one who built it.',
 };
 
 /* Hero centrepiece. Leave null for the generated node field; point it at a
@@ -57,6 +57,10 @@ export const stackLogos = [
   { src: '/tech/scikitlearn.svg', alt: 'scikit-learn' },
   { src: '/tech/pytorch.svg', alt: 'PyTorch' },
   { src: '/tech/docker.svg', alt: 'Docker' },
+  { src: '/tech/kubernetes.svg', alt: 'Kubernetes' },
+  { src: '/tech/springboot.svg', alt: 'Spring Boot' },
+  { src: '/tech/mysql.svg', alt: 'MySQL' },
+  { src: '/tech/opentofu.svg', alt: 'OpenTofu' },
   { src: '/tech/git.svg', alt: 'Git' },
   { src: '/tech/githubactions.svg', alt: 'GitHub Actions' },
   { src: '/tech/googlemaps.svg', alt: 'Google Maps Platform' },
@@ -127,14 +131,14 @@ export const experience: Role[] = [
     company: 'sktime',
     logo: '/logos/sktime.png',
     logoPad: 'p-7 sm:p-8',
-    title: 'Open Source Contributor, Time-Series ML',
+    title: 'Open Source Contributor, Python Data & ML',
     place: 'Remote',
     period: '2025 to Present',
-    stack: ['Python', 'scikit-learn', 'PyTorch', 'Git', 'CI/CD'],
+    stack: ['Python', 'Rust', 'C++', 'pandas', 'PyTorch', 'pytest'],
     bullets: [
-      'Contributing to sktime, the unified framework for machine learning with time series, and to pytorch-forecasting alongside it.',
-      'Contributions merged across open-source ecosystems, delivering measurable improvements through data-driven insights and attention to detail.',
-      'Also contributed to CERN HSF / CLAD, automatic differentiation for C/C++, through Google Summer of Code 2025.',
+      'Fixed bugs in sktime and pytorch-forecasting: Chronos2 truncation, PeakTimeFeature on panel and hierarchical data, and a static categorical/continuous feature mix-up in the tslib v2 pipeline, each with regression tests.',
+      'Merged fixes upstream in Lance, pandas, statsmodels, tslearn, category_encoders and HoloViews, from input validation in the Lance Python bindings to a wrong chi-square p-value in statsmodels.',
+      'More in review at Apache Arrow (C++ kernels), Apache DataFusion, CPython, OpenVINO, skpro and Nixtla utilsforecast.',
     ],
     href: 'https://github.com/sktime/sktime',
   },
@@ -163,7 +167,11 @@ export const skills = [
   },
   {
     group: 'Frameworks & Tools',
-    items: ['React', 'Node.js', 'Express', 'WebSockets', 'Redis', 'PostgreSQL', 'Git', 'CI/CD Pipelines'],
+    items: ['React', 'Node.js', 'Express', 'Spring Boot', 'WebSockets', 'Redis', 'PostgreSQL', 'MySQL', 'Git', 'CI/CD Pipelines'],
+  },
+  {
+    group: 'Cloud & DevOps',
+    items: ['Kubernetes (EKS, AKS)', 'Docker', 'OpenTofu / Terraform', 'AWS', 'Azure', 'GitHub Actions (OIDC)', 'Kustomize', 'k6 Load Testing'],
   },
   {
     group: 'Data & Analytics',
@@ -212,8 +220,12 @@ export const expertise = [
     desc: 'React front-ends wired to backends I own, shipped end-to-end with GitHub CI/CD onto Vercel and Render with train-at-build pipelines.',
   },
   {
+    name: 'Cloud & Infrastructure',
+    desc: 'Multi-cloud Kubernetes on AWS EKS and Azure AKS, provisioned from code with OpenTofu and deployed by GitHub Actions over OIDC, with DNS failover measured in seconds.',
+  },
+  {
     name: 'Systems & Open Source',
-    desc: 'Rust and WebAssembly internals, memory profiling and regression coverage, with contributions merged across sktime, pytorch-forecasting, CERN HSF and Graphite.',
+    desc: 'Reading and fixing library internals in Python, Rust and C++, with merged fixes in Lance, pandas, statsmodels, sktime, pytorch-forecasting, tslearn and more.',
   },
 ];
 
@@ -223,12 +235,25 @@ export type Project = {
   blurb: string;
   metrics: string[];
   live: string;
+  liveLabel?: string;
   repo: string;
   col1: [string, string];
   col2: string;
 };
 
 export const projects: Project[] = [
+  {
+    name: 'TrackFlow',
+    category: 'Cloud / Full-Stack',
+    blurb:
+      'A Jira-style ticket tracker (React, Spring Boot, MySQL) that ran on AWS and Azure at the same time: four Kubernetes clusters in four regions behind one URL with automatic DNS failover, built entirely from code with OpenTofu and GitHub Actions. A one-click Deployment Portal provisions a new isolated environment in about three minutes.',
+    metrics: ['4 clusters, 2 clouds', '38s regional / 45s cross-cloud failover', '93% backend coverage', '0 stored cloud keys (OIDC)'],
+    live: 'https://github.com/Chetansahney/multicloud-tms#results',
+    liveLabel: 'Case Study',
+    repo: 'https://github.com/Chetansahney/multicloud-tms',
+    col1: ['/projects/tf-1.jpg', '/projects/tf-2.jpg'],
+    col2: '/projects/tf-3.jpg',
+  },
   {
     name: 'RetailRadar',
     category: 'Machine Learning',
@@ -275,7 +300,7 @@ export const achievements = [
     logo: '/logos/cern-hsf.png',
     pad: 'p-2',
     label: 'Merged upstream in open source',
-    note: 'sktime, pytorch-forecasting, CERN HSF / CLAD and Graphite, across Google Summer of Code 2025 and 2026.',
+    note: '17 pull requests merged across Lance, pandas, statsmodels, sktime, pytorch-forecasting, tslearn, category_encoders and HoloViews, with more in review at Apache Arrow, DataFusion and CPython.',
   },
 ];
 
@@ -324,7 +349,49 @@ export const contestNote =
 
 export const stats = [
   { value: '8.86', label: 'CGPA, Maths & Computing at BIT Mesra' },
-  { value: 'Merged', label: 'Pull requests upstreamed across open source' },
+  { value: '17', label: 'Pull requests merged across 8 open-source projects' },
   { value: 'GSoC', label: 'Contributor in 2025 and 2026' },
-  { value: 'Fleet', label: 'Autonomous robots served by APIs I built' },
+  { value: '38s', label: 'Regional failover across 4 Kubernetes clusters' },
 ];
+
+/* Open source: merged upstream pull requests, newest first. Refresh with
+   gh search prs --author Chetansahney --merged */
+export type Contribution = { repo: string; title: string; href: string; date: string };
+
+export const merged: Contribution[] = [
+  { repo: 'lance-format/lance', title: 'Reject null take indices with a clear error', href: 'https://github.com/lance-format/lance/pull/11941', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Reject negative scanner batch and buffer sizes', href: 'https://github.com/lance-format/lance/pull/11940', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Raise ValueError for out-of-range write options', href: 'https://github.com/lance-format/lance/pull/11939', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Raise ValueError for negative version numbers', href: 'https://github.com/lance-format/lance/pull/11938', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Fix create_scalar_index validation errors', href: 'https://github.com/lance-format/lance/pull/11937', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Reject negative take indices with a clear error', href: 'https://github.com/lance-format/lance/pull/11885', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Apply write_dataset schema to Arrow inputs', href: 'https://github.com/lance-format/lance/pull/11875', date: 'Dec 2026' },
+  { repo: 'lance-format/lance', title: 'Report out-of-bounds take indices clearly', href: 'https://github.com/lance-format/lance/pull/11705', date: 'Dec 2026' },
+  { repo: 'tslearn-team/tslearn', title: 'Z-normalize the input in KShape.fit, as predict does', href: 'https://github.com/tslearn-team/tslearn/pull/807', date: 'Nov 2026' },
+  { repo: 'scikit-learn-contrib/category_encoders', title: 'Fix SummaryEncoder missing set_output', href: 'https://github.com/scikit-learn-contrib/category_encoders/pull/562', date: 'Nov 2026' },
+  { repo: 'statsmodels/statsmodels', title: 'Return zero from the tricube kernel outside [-1, 1]', href: 'https://github.com/statsmodels/statsmodels/pull/10547', date: 'Oct 2026' },
+  { repo: 'pandas-dev/pandas', title: 'infer_freq did not infer semi-monthly frequencies', href: 'https://github.com/pandas-dev/pandas/pull/69464', date: 'Oct 2026' },
+  { repo: 'sktime/pytorch-forecasting', title: 'Fix tslib v2 static categorical/continuous feature mix-up', href: 'https://github.com/sktime/pytorch-forecasting/pull/2262', date: 'Oct 2026' },
+  { repo: 'statsmodels/statsmodels', title: 'Use chi2.sf for contingency table p-values', href: 'https://github.com/statsmodels/statsmodels/pull/10276', date: 'Sep 2026' },
+  { repo: 'sktime/sktime', title: 'Fix PeakTimeFeature on panel and hierarchical input', href: 'https://github.com/sktime/sktime/pull/10919', date: 'Sep 2026' },
+  { repo: 'sktime/sktime', title: 'Chronos2 truncation axis fix with a regression test', href: 'https://github.com/sktime/sktime/pull/9955', date: 'Apr 2026' },
+  { repo: 'holoviz/holoviews', title: 'Check for zero height in get_aspect to prevent ZeroDivisionError', href: 'https://github.com/holoviz/holoviews/pull/6779', date: 'Jan 2026' },
+];
+
+/* Projects with open pull requests in review */
+export const inReview = [
+  'Apache Arrow',
+  'Apache DataFusion',
+  'CPython',
+  'OpenVINO',
+  'pandas',
+  'sktime',
+  'pytorch-forecasting',
+  'skpro',
+  'Lance',
+  'Nixtla utilsforecast',
+  'feature_engine',
+];
+
+export const contributionsLink =
+  'https://github.com/pulls?q=is%3Apr+author%3AChetansahney+is%3Amerged+-user%3AChetansahney';

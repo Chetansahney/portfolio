@@ -51,10 +51,10 @@ export function GhostButton({
   );
 }
 
-export function LiveProjectButton({ href }: { href: string }) {
+export function LiveProjectButton({ href, label = 'Live Project' }: { href: string; label?: string }) {
   return (
     <GhostButton href={href}>
-      Live Project
+      {label}
       <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.5} />
     </GhostButton>
   );

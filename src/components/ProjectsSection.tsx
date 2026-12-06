@@ -71,7 +71,7 @@ function Card({
             >
               <Github className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
             </a>
-            <LiveProjectButton href={project.live} />
+            <LiveProjectButton href={project.live} label={project.liveLabel} />
           </div>
         </div>
 
