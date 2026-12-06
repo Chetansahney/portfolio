@@ -83,6 +83,21 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    company: 'Google Summer of Code',
+    logo: '/logos/gsoc.svg',
+    logoPad: 'p-3 sm:p-4',
+    title: 'Open Source Contributor, Graphite',
+    place: 'Remote',
+    period: 'Jan 2026 to Present',
+    stack: ['Rust', 'WebAssembly', 'GitHub Actions'],
+    bullets: [
+      'Profiled memory allocation patterns in Rust and lifted allocation efficiency by 30% across the editor core.',
+      'Scoped and implemented a Marching Ants selection algorithm from first principles, resolving jitter and coordinate drift across Wasm environments.',
+      'Expanded regression test coverage by 40% through GitHub Actions, measurably reducing regression incidents at scale.',
+    ],
+    href: 'https://graphite.rs',
+  },
+  {
     company: 'Swift Robotics',
     logo: '/logos/swift-wordmark.png',
     logoPad: 'p-6 sm:p-7',
@@ -111,21 +126,6 @@ export const experience: Role[] = [
       'Designed and documented RESTful API specifications on PostgreSQL, optimising queries for a 30% system performance gain.',
     ],
     href: 'https://ekamapps.com',
-  },
-  {
-    company: 'Google Summer of Code',
-    logo: '/logos/gsoc.svg',
-    logoPad: 'p-3 sm:p-4',
-    title: 'Open Source Contributor, Graphite',
-    place: 'Remote',
-    period: 'Jan 2026 to Present',
-    stack: ['Rust', 'WebAssembly', 'GitHub Actions'],
-    bullets: [
-      'Profiled memory allocation patterns in Rust and lifted allocation efficiency by 30% across the editor core.',
-      'Scoped and implemented a Marching Ants selection algorithm from first principles, resolving jitter and coordinate drift across Wasm environments.',
-      'Expanded regression test coverage by 40% through GitHub Actions, measurably reducing regression incidents at scale.',
-    ],
-    href: 'https://graphite.rs',
   },
   {
     company: 'sktime',
