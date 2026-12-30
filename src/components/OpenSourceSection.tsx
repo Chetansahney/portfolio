@@ -1,12 +1,15 @@
 import { ArrowUpRight, GitMerge } from 'lucide-react';
 import FadeIn from './FadeIn';
 import { GhostButton } from './Buttons';
-import { alsoMerged, contributions, inReview, mergedPrsUrl } from '../lib/data';
+import { inReview, mergedPrsUrl } from '../lib/data';
+import { useOss } from '../lib/useOss';
 
 const chip =
   'rounded-full border border-[#D7E2EA]/20 px-3 py-1 text-[0.62rem] font-light uppercase tracking-[0.14em] text-[#BBCCD7] sm:text-[0.7rem]';
 
 export default function OpenSourceSection() {
+  const { orgs, other } = useOss();
+
   return (
     <section
       id="open-source"
@@ -33,7 +36,7 @@ export default function OpenSourceSection() {
       </FadeIn>
 
       <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        {contributions.map((org, i) => {
+        {orgs.map((org, i) => {
           const extra = org.count - org.highlights.length;
           return (
             <FadeIn key={org.name} delay={i * 0.06} y={24} className="h-full">
@@ -95,7 +98,7 @@ export default function OpenSourceSection() {
           Also merged in
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          {alsoMerged.map(({ name, repo }) => (
+          {other.map(({ name, repo }) => (
             <a
               key={repo}
               href={mergedPrsUrl([repo])}

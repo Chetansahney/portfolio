@@ -348,15 +348,20 @@ export const platforms = [
 export const contestNote =
   'Ranked 2,123 of 30,000+ in CodeCraft 2026, top 8% of the field.';
 
+/* Projects with merged pull requests; the page replaces it with the live count */
+export const mergedProjects = 32;
+
+/* A null value shows the number of merged projects */
 export const stats = [
   { value: '8.86', label: 'CGPA, Maths & Computing at BIT Mesra' },
-  { value: '29', label: 'Open-source projects with merged pull requests' },
+  { value: null, label: 'Open-source projects with merged pull requests' },
   { value: 'GSoC', label: 'Contributor in 2025 and 2026' },
   { value: '38s', label: 'Regional failover across 4 Kubernetes clusters' },
 ];
 
 /* Open source: merged upstream pull requests, grouped by organisation,
-   best-known names first. Refresh with
+   best-known names first. The page gets live counts from /api/oss (src/lib/useOss.ts);
+   these are the fallback, and the highlights are always used. Check with
    gh search prs --author Chetansahney --merged */
 export type OrgContributions = {
   name: string;
@@ -377,8 +382,8 @@ export const contributions: OrgContributions[] = [
   },
   {
     name: 'Microsoft',
-    count: 32,
-    repos: ['microsoft/msticpy', 'microsoft/FLAML', 'microsoft/tgrep', 'microsoft/SkillOpt', 'microsoft/garnet', 'microsoft/PyRIT', 'microsoft/debugpy'],
+    count: 35,
+    repos: ['microsoft/msticpy', 'microsoft/FLAML', 'microsoft/SkillOpt', 'microsoft/tgrep', 'microsoft/typespec', 'microsoft/garnet', 'microsoft/PyRIT', 'microsoft/debugpy'],
     highlights: [
       { title: 'FLAML: pick an AutoML model that meets the metric constraints', href: 'https://github.com/microsoft/FLAML/pull/1714' },
       { title: 'Garnet: keep the expiration on in-place updates', href: 'https://github.com/microsoft/garnet/pull/2528' },
@@ -386,8 +391,8 @@ export const contributions: OrgContributions[] = [
   },
   {
     name: 'AWS',
-    count: 3,
-    repos: ['awslabs/llrt', 'aws/aws-cdk-cli'],
+    count: 8,
+    repos: ['awslabs/llrt', 'aws-cloudformation/cfn-lint', 'aws/aws-cdk-cli'],
     highlights: [
       { title: 'LLRT: follow the spec for toJSON in JSON.stringify', href: 'https://github.com/awslabs/llrt/pull/2033' },
       { title: 'CDK CLI: watch files outside the project directory', href: 'https://github.com/aws/aws-cdk-cli/pull/2306' },
@@ -395,8 +400,8 @@ export const contributions: OrgContributions[] = [
   },
   {
     name: 'Apache',
-    count: 13,
-    repos: ['apache/sedona-db', 'apache/paimon-rust', 'apache/iceberg-python', 'apache/hudi-rs'],
+    count: 16,
+    repos: ['apache/paimon-rust', 'apache/sedona-db', 'apache/iceberg-python', 'apache/hudi-rs'],
     highlights: [
       { title: 'PyIceberg: fix nanosecond precision loss in times', href: 'https://github.com/apache/iceberg-python/pull/5066' },
       { title: 'Paimon Rust: enforce filters on BOOLEAN partitions', href: 'https://github.com/apache/paimon-rust/pull/1906' },
@@ -413,8 +418,8 @@ export const contributions: OrgContributions[] = [
   },
   {
     name: 'Uber',
-    count: 1,
-    repos: ['uber/causalml'],
+    count: 2,
+    repos: ['uber/h3-js', 'uber/causalml'],
     highlights: [
       { title: 'CausalML: avoid integer overflow in the F and LR filters', href: 'https://github.com/uber/causalml/pull/1300' },
     ],
