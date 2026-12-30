@@ -355,8 +355,8 @@ export const stats = [
   { value: '38s', label: 'Regional failover across 4 Kubernetes clusters' },
 ];
 
-/* Open source: merged upstream pull requests, grouped by organisation. The
-   Kubernetes client has its own card under Projects. Refresh with
+/* Open source: merged upstream pull requests, grouped by organisation,
+   best-known names first. Refresh with
    gh search prs --author Chetansahney --merged */
 export type OrgContributions = {
   name: string;
@@ -367,30 +367,21 @@ export type OrgContributions = {
 
 export const contributions: OrgContributions[] = [
   {
+    name: 'Kubernetes',
+    count: 6,
+    repos: ['kubernetes-client/python'],
+    highlights: [
+      { title: 'Python client: stop a paging loop that never ended', href: 'https://github.com/kubernetes-client/python/pull/2902' },
+      { title: 'Python client: fix deepcopy of dynamic client objects', href: 'https://github.com/kubernetes-client/python/pull/2900' },
+    ],
+  },
+  {
     name: 'Microsoft',
     count: 32,
     repos: ['microsoft/msticpy', 'microsoft/FLAML', 'microsoft/tgrep', 'microsoft/SkillOpt', 'microsoft/garnet', 'microsoft/PyRIT', 'microsoft/debugpy'],
     highlights: [
       { title: 'FLAML: pick an AutoML model that meets the metric constraints', href: 'https://github.com/microsoft/FLAML/pull/1714' },
       { title: 'Garnet: keep the expiration on in-place updates', href: 'https://github.com/microsoft/garnet/pull/2528' },
-    ],
-  },
-  {
-    name: 'Apache',
-    count: 13,
-    repos: ['apache/sedona-db', 'apache/paimon-rust', 'apache/iceberg-python', 'apache/hudi-rs'],
-    highlights: [
-      { title: 'PyIceberg: fix nanosecond precision loss in times', href: 'https://github.com/apache/iceberg-python/pull/5066' },
-      { title: 'Paimon Rust: enforce filters on BOOLEAN partitions', href: 'https://github.com/apache/paimon-rust/pull/1906' },
-    ],
-  },
-  {
-    name: 'Lance',
-    count: 13,
-    repos: ['lance-format/lance'],
-    highlights: [
-      { title: 'Apply the write_dataset schema to Arrow inputs', href: 'https://github.com/lance-format/lance/pull/11875' },
-      { title: 'Report out-of-bounds take indices clearly', href: 'https://github.com/lance-format/lance/pull/11705' },
     ],
   },
   {
@@ -403,12 +394,29 @@ export const contributions: OrgContributions[] = [
     ],
   },
   {
-    name: 'sktime',
-    count: 3,
-    repos: ['sktime/sktime', 'sktime/pytorch-forecasting'],
+    name: 'Apache',
+    count: 13,
+    repos: ['apache/sedona-db', 'apache/paimon-rust', 'apache/iceberg-python', 'apache/hudi-rs'],
     highlights: [
-      { title: 'Fix PeakTimeFeature on panel and hierarchical input', href: 'https://github.com/sktime/sktime/pull/10919' },
-      { title: 'pytorch-forecasting: fix tslib v2 feature mix-up', href: 'https://github.com/sktime/pytorch-forecasting/pull/2262' },
+      { title: 'PyIceberg: fix nanosecond precision loss in times', href: 'https://github.com/apache/iceberg-python/pull/5066' },
+      { title: 'Paimon Rust: enforce filters on BOOLEAN partitions', href: 'https://github.com/apache/paimon-rust/pull/1906' },
+    ],
+  },
+  {
+    name: 'Netflix',
+    count: 2,
+    repos: ['Netflix/sureal'],
+    highlights: [
+      { title: 'Sureal: support missing votes in LeastSquaresModel', href: 'https://github.com/Netflix/sureal/pull/71' },
+      { title: 'Sureal: make written datasets with missing votes readable', href: 'https://github.com/Netflix/sureal/pull/72' },
+    ],
+  },
+  {
+    name: 'Uber',
+    count: 1,
+    repos: ['uber/causalml'],
+    highlights: [
+      { title: 'CausalML: avoid integer overflow in the F and LR filters', href: 'https://github.com/uber/causalml/pull/1300' },
     ],
   },
   {
@@ -421,6 +429,15 @@ export const contributions: OrgContributions[] = [
     ],
   },
   {
+    name: 'Lance',
+    count: 13,
+    repos: ['lance-format/lance'],
+    highlights: [
+      { title: 'Apply the write_dataset schema to Arrow inputs', href: 'https://github.com/lance-format/lance/pull/11875' },
+      { title: 'Report out-of-bounds take indices clearly', href: 'https://github.com/lance-format/lance/pull/11705' },
+    ],
+  },
+  {
     name: 'statsmodels',
     count: 2,
     repos: ['statsmodels/statsmodels'],
@@ -430,11 +447,28 @@ export const contributions: OrgContributions[] = [
     ],
   },
   {
-    name: 'Uber',
-    count: 1,
-    repos: ['uber/causalml'],
+    name: 'sktime',
+    count: 3,
+    repos: ['sktime/sktime', 'sktime/pytorch-forecasting'],
     highlights: [
-      { title: 'CausalML: avoid integer overflow in the F and LR filters', href: 'https://github.com/uber/causalml/pull/1300' },
+      { title: 'Fix PeakTimeFeature on panel and hierarchical input', href: 'https://github.com/sktime/sktime/pull/10919' },
+      { title: 'pytorch-forecasting: fix tslib v2 feature mix-up', href: 'https://github.com/sktime/pytorch-forecasting/pull/2262' },
+    ],
+  },
+  {
+    name: 'PyMC',
+    count: 1,
+    repos: ['pymc-devs/pytensor'],
+    highlights: [
+      { title: 'PyTensor: fix wrong simplification of arccosh(cosh(x))', href: 'https://github.com/pymc-devs/pytensor/pull/2810' },
+    ],
+  },
+  {
+    name: 'scikit-learn-contrib',
+    count: 1,
+    repos: ['scikit-learn-contrib/category_encoders'],
+    highlights: [
+      { title: 'category_encoders: fix SummaryEncoder missing set_output', href: 'https://github.com/scikit-learn-contrib/category_encoders/pull/562' },
     ],
   },
 ];
@@ -443,31 +477,34 @@ export const contributions: OrgContributions[] = [
 export const alsoMerged = [
   { name: 'mpmath', repo: 'mpmath/mpmath' },
   { name: 'cftime', repo: 'Unidata/cftime' },
-  { name: 'Netflix sureal', repo: 'Netflix/sureal' },
-  { name: 'PyTensor', repo: 'pymc-devs/pytensor' },
   { name: 'PreliZ', repo: 'arviz-devs/preliz' },
   { name: 'HoloViews', repo: 'holoviz/holoviews' },
   { name: 'tslearn', repo: 'tslearn-team/tslearn' },
-  { name: 'category_encoders', repo: 'scikit-learn-contrib/category_encoders' },
   { name: 'lmfit', repo: 'lmfit/lmfit-py' },
 ];
 
 /* Projects with open pull requests in review */
 export const inReview = [
-  'Apache Arrow',
+  'Google Cloud',
+  'DeepMind Optax',
+  'Meta Yoga',
+  'Meta Prophet',
+  'NVIDIA',
   'Redis',
+  'Spotify Luigi',
+  'Slack',
+  'Twilio',
+  'Tableau',
+  'ClickHouse',
+  'Apache Arrow',
   'CPython',
-  'React Yoga',
   'Svelte',
+  'Ant Design',
   'Ray',
   'OpenVINO',
-  'ONNX Runtime',
-  'boto3',
-  'h5py',
   'SciPy',
   'Jenkins',
   'Ceph',
-  'Dask',
 ];
 
 /* Search, not /pulls: that page needs a GitHub login */
