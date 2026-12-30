@@ -1,24 +1,12 @@
 import { ArrowUpRight, GitMerge } from 'lucide-react';
 import FadeIn from './FadeIn';
 import { GhostButton } from './Buttons';
-import { contributionsLink, inReview, merged, projectInfo, type Contribution } from '../lib/data';
+import { alsoMerged, contributions, inReview, mergedPrsUrl } from '../lib/data';
 
-const SHOWN = 2;
-
-/* One card per upstream project, busiest first, so a single project with many
-   small fixes doesn't crowd out the rest. */
-function groupByRepo(prs: Contribution[]) {
-  const groups = new Map<string, Contribution[]>();
-  for (const pr of prs) groups.set(pr.repo, [...(groups.get(pr.repo) ?? []), pr]);
-  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
-}
-
-const mergedPrsUrl = (repo: string) =>
-  `https://github.com/${repo}/pulls?q=is%3Apr+author%3AChetansahney+is%3Amerged`;
+const chip =
+  'rounded-full border border-[#D7E2EA]/20 px-3 py-1 text-[0.62rem] font-light uppercase tracking-[0.14em] text-[#BBCCD7] sm:text-[0.7rem]';
 
 export default function OpenSourceSection() {
-  const groups = groupByRepo(merged);
-
   return (
     <section
       id="open-source"
@@ -39,36 +27,38 @@ export default function OpenSourceSection() {
           className="mx-auto mt-6 max-w-2xl text-center font-light leading-relaxed text-[#D7E2EA]/55"
           style={{ fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)' }}
         >
-          Pull requests merged upstream across {groups.length} projects. Bug fixes
-          with regression tests, found by reading library internals and checking them against the
-          docs.
+          Bug fixes merged into libraries and tools that other engineers build on, across Python, Rust,
+          C# and TypeScript.
         </p>
       </FadeIn>
 
       <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        {groups.map(([repo, prs], i) => {
-          const info = projectInfo[repo] ?? { name: repo.split('/')[1], href: `https://github.com/${repo}` };
-          const extra = prs.length - SHOWN;
+        {contributions.map((org, i) => {
+          const extra = org.count - org.highlights.length;
           return (
-            <FadeIn key={repo} delay={i * 0.06} y={24} className="h-full">
+            <FadeIn key={org.name} delay={i * 0.06} y={24} className="h-full">
               <div className="flex h-full flex-col rounded-3xl border border-[#D7E2EA]/12 bg-[#D7E2EA]/[0.03] p-5 transition-colors duration-200 hover:border-[#D7E2EA]/25 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <a href={info.href} target="_blank" rel="noreferrer" className="min-w-0 group">
-                    <h3
-                      className="truncate font-medium uppercase leading-tight text-[#D7E2EA] group-hover:text-white"
-                      style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}
-                    >
-                      {info.name}
-                    </h3>
-                  </a>
-                  <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#B600A8]/50 px-2.5 py-1 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-[#E7A6E0]">
+                  <h3
+                    className="font-medium uppercase leading-tight text-[#D7E2EA]"
+                    style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}
+                  >
+                    {org.name}
+                  </h3>
+                  <span
+                    aria-label={`${org.count} merged`}
+                    className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#B600A8]/50 px-2.5 py-1 text-[0.62rem] font-medium tracking-[0.12em] text-[#E7A6E0]"
+                  >
                     <GitMerge className="h-3 w-3" strokeWidth={2.5} />
-                    {prs.length}
+                    {org.count}
                   </span>
                 </div>
+                <p className="mt-2 text-[0.72rem] font-light leading-relaxed text-[#8b919c]">
+                  {org.repos.map((r) => r.split('/')[1]).join(' · ')}
+                </p>
 
-                <ul className="mt-5 flex flex-1 flex-col gap-3 border-t border-[#D7E2EA]/10 pt-4">
-                  {prs.slice(0, SHOWN).map((pr) => (
+                <ul className="mt-4 flex flex-1 flex-col gap-3 border-t border-[#D7E2EA]/10 pt-4">
+                  {org.highlights.map((pr) => (
                     <li key={pr.href}>
                       <a
                         href={pr.href}
@@ -86,7 +76,7 @@ export default function OpenSourceSection() {
 
                 {extra > 0 && (
                   <a
-                    href={mergedPrsUrl(repo)}
+                    href={mergedPrsUrl(org.repos)}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-4 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-[#BBCCD7] hover:text-white sm:text-[0.7rem]"
@@ -102,21 +92,34 @@ export default function OpenSourceSection() {
 
       <FadeIn delay={0.1} y={20} className="mx-auto mt-14 max-w-6xl sm:mt-16">
         <p className="text-center text-[0.68rem] font-light uppercase tracking-[0.3em] text-[#646973] sm:text-xs">
+          Also merged in
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {alsoMerged.map(({ name, repo }) => (
+            <a
+              key={repo}
+              href={mergedPrsUrl([repo])}
+              target="_blank"
+              rel="noreferrer"
+              className={`${chip} transition-colors hover:border-[#D7E2EA]/50 hover:text-white`}
+            >
+              {name}
+            </a>
+          ))}
+        </div>
+        <p className="mt-10 text-center text-[0.68rem] font-light uppercase tracking-[0.3em] text-[#646973] sm:text-xs">
           Currently in review
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {inReview.map((name) => (
-            <span
-              key={name}
-              className="rounded-full border border-[#D7E2EA]/20 px-3 py-1 text-[0.62rem] font-light uppercase tracking-[0.14em] text-[#BBCCD7] sm:text-[0.7rem]"
-            >
+            <span key={name} className={chip}>
               {name}
             </span>
           ))}
         </div>
         <div className="mt-10 flex justify-center">
-          <GhostButton href={contributionsLink}>
-            All pull requests
+          <GhostButton href={mergedPrsUrl()}>
+            All merged pull requests
             <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.5} />
           </GhostButton>
         </div>

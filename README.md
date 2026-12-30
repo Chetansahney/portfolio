@@ -54,7 +54,7 @@ third-party host changes.
 - `public/decor/` — the 3D avatar and four decorative objects.
 - `public/projects/` — project card imagery:
   - `rr-*.jpg` — real screenshots of the live RetailRadar app
-  - `gr-*.jpg` — real screenshots of graphite.rs, including the editor
+  - `k8s-*.png` — custom panels about the merged Kubernetes Python client fixes
   - `sw-*.png` — custom panels rendered in this site's own visual language
     (event pipeline, production metrics, socket handler). SwiftRide's deployed
     landing page renders third-party artwork, so it isn't used as card imagery.

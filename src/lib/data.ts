@@ -7,7 +7,7 @@ export const profile = {
   location: 'Delhi, India',
   email: 'chetansahney19@gmail.com',
   about:
-    'I build software systems. The backends, real-time layers, cloud infrastructure and data pipelines that products actually run on. Services for autonomous robot fleets, a ticket tracker running across AWS and Azure with automatic failover, and bug fixes merged into Lance, pandas, statsmodels and sktime. Mathematics and Computing at BIT Mesra. If it has to hold up under load, I want to be the one who built it.',
+    'I build software systems. The backends, real-time layers, cloud infrastructure and data pipelines that products actually run on. Services for autonomous robot fleets, a ticket tracker running across AWS and Azure with automatic failover, and bug fixes merged into the Kubernetes Python client, pandas, Lance and projects from Microsoft, Apache and AWS. Mathematics and Computing at BIT Mesra. If it has to hold up under load, I want to be the one who built it.',
 };
 
 /* Hero centrepiece. Leave null for the generated node field; point it at a
@@ -137,8 +137,8 @@ export const experience: Role[] = [
     stack: ['Python', 'Rust', 'C++', 'pandas', 'PyTorch', 'pytest'],
     bullets: [
       'Fixed bugs in sktime and pytorch-forecasting: Chronos2 truncation, PeakTimeFeature on panel and hierarchical data, and a static categorical/continuous feature mix-up in the tslib v2 pipeline, each with regression tests.',
-      'Merged fixes upstream in Lance, pandas, statsmodels, tslearn, category_encoders and HoloViews, from input validation in the Lance Python bindings to a wrong chi-square p-value in statsmodels.',
-      'More in review at Apache Arrow (C++ kernels), Apache DataFusion, CPython, OpenVINO, skpro and Nixtla utilsforecast.',
+      'Merged fixes upstream in the Kubernetes Python client, pandas, Lance, statsmodels, PyIceberg, Microsoft FLAML and AWS LLRT, from a paging loop that never ended to a wrong chi-square p-value.',
+      'More in review at Apache Arrow (C++ kernels), Redis clients, CPython, OpenVINO, Ray and skpro.',
     ],
     href: 'https://github.com/sktime/sktime',
   },
@@ -225,7 +225,7 @@ export const expertise = [
   },
   {
     name: 'Systems & Open Source',
-    desc: 'Reading and fixing library internals in Python, Rust and C++, with merged fixes in Lance, pandas, statsmodels, sktime, pytorch-forecasting, tslearn and more.',
+    desc: 'Reading and fixing library internals in Python, Rust and C++, with merged fixes in the Kubernetes Python client, pandas, Lance, PyIceberg, AWS LLRT, FLAML, sktime and more.',
   },
 ];
 
@@ -277,15 +277,16 @@ export const projects: Project[] = [
     col2: '/projects/sw-3.png',
   },
   {
-    name: 'Graphite',
-    category: 'Google Summer of Code 2026',
+    name: 'Kubernetes Python Client',
+    category: 'Open Source / Cloud',
     blurb:
-      'My Google Summer of Code 2026 project. Graphite is a Rust and WebAssembly 2D content-creation suite, and I work on its editor internals. A Marching Ants selection algorithm implemented from first principles, 30% better allocation efficiency after memory profiling, and 40% wider regression coverage in CI.',
-    metrics: ['GSoC 2026', 'Marching Ants from scratch', '+30% allocation efficiency', '+40% CI coverage', 'Rust to Wasm'],
-    live: 'https://graphite.rs/',
-    repo: 'https://github.com/GraphiteEditor/Graphite',
-    col1: ['/projects/gr-1.jpg', '/projects/gr-3.jpg'],
-    col2: '/projects/gr-2.jpg',
+      'Six bug fixes merged into the official Python client for Kubernetes. They cover a paging loop that never ended, watches that resumed from another stream\'s position, manifests that failed to load because their kind contains "List", and resource lookups that failed on clusters serving two resources of the same kind.',
+    metrics: ['6 merged fixes', 'Official Kubernetes client', 'Sync + asyncio', 'Regression tests with every fix'],
+    live: 'https://github.com/kubernetes-client/python/pulls?q=is%3Apr+author%3AChetansahney+is%3Amerged',
+    liveLabel: 'Merged PRs',
+    repo: 'https://github.com/kubernetes-client/python',
+    col1: ['/projects/k8s-1.png', '/projects/k8s-2.png'],
+    col2: '/projects/k8s-3.png',
   },
 ];
 
@@ -300,7 +301,7 @@ export const achievements = [
     logo: '/logos/cern-hsf.png',
     pad: 'p-2',
     label: 'Merged upstream in open source',
-    note: 'Pull requests merged across Lance, pandas, statsmodels, sktime, pytorch-forecasting, tslearn, category_encoders and HoloViews, with more in review at Apache Arrow, DataFusion and CPython.',
+    note: 'Pull requests merged across Kubernetes, Microsoft, Apache, AWS, Uber and Netflix projects, plus pandas, Lance, statsmodels and sktime, with more in review at Apache Arrow, Redis and CPython.',
   },
 ];
 
@@ -349,61 +350,129 @@ export const contestNote =
 
 export const stats = [
   { value: '8.86', label: 'CGPA, Maths & Computing at BIT Mesra' },
-  { value: '8', label: 'Open-source projects with merged pull requests' },
+  { value: '29', label: 'Open-source projects with merged pull requests' },
   { value: 'GSoC', label: 'Contributor in 2025 and 2026' },
   { value: '38s', label: 'Regional failover across 4 Kubernetes clusters' },
 ];
 
-/* Open source: merged upstream pull requests, newest first. Refresh with
+/* Open source: merged upstream pull requests, grouped by organisation. The
+   Kubernetes client has its own card under Projects. Refresh with
    gh search prs --author Chetansahney --merged */
-export type Contribution = { repo: string; title: string; href: string; date: string };
-
-/* Display name and homepage for each upstream project */
-export const projectInfo: Record<string, { name: string; href: string }> = {
-  'lance-format/lance': { name: 'Lance', href: 'https://github.com/lance-format/lance' },
-  'statsmodels/statsmodels': { name: 'statsmodels', href: 'https://github.com/statsmodels/statsmodels' },
-  'sktime/sktime': { name: 'sktime', href: 'https://github.com/sktime/sktime' },
-  'pandas-dev/pandas': { name: 'pandas', href: 'https://github.com/pandas-dev/pandas' },
-  'sktime/pytorch-forecasting': { name: 'pytorch-forecasting', href: 'https://github.com/sktime/pytorch-forecasting' },
-  'tslearn-team/tslearn': { name: 'tslearn', href: 'https://github.com/tslearn-team/tslearn' },
-  'scikit-learn-contrib/category_encoders': { name: 'category_encoders', href: 'https://github.com/scikit-learn-contrib/category_encoders' },
-  'holoviz/holoviews': { name: 'HoloViews', href: 'https://github.com/holoviz/holoviews' },
+export type OrgContributions = {
+  name: string;
+  count: number;
+  repos: string[];
+  highlights: { title: string; href: string }[];
 };
 
-export const merged: Contribution[] = [
-  { repo: 'lance-format/lance', title: 'Reject null take indices with a clear error', href: 'https://github.com/lance-format/lance/pull/11941', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Reject negative scanner batch and buffer sizes', href: 'https://github.com/lance-format/lance/pull/11940', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Raise ValueError for out-of-range write options', href: 'https://github.com/lance-format/lance/pull/11939', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Raise ValueError for negative version numbers', href: 'https://github.com/lance-format/lance/pull/11938', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Fix create_scalar_index validation errors', href: 'https://github.com/lance-format/lance/pull/11937', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Reject negative take indices with a clear error', href: 'https://github.com/lance-format/lance/pull/11885', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Apply write_dataset schema to Arrow inputs', href: 'https://github.com/lance-format/lance/pull/11875', date: 'Dec 2026' },
-  { repo: 'lance-format/lance', title: 'Report out-of-bounds take indices clearly', href: 'https://github.com/lance-format/lance/pull/11705', date: 'Dec 2026' },
-  { repo: 'tslearn-team/tslearn', title: 'Z-normalize the input in KShape.fit, as predict does', href: 'https://github.com/tslearn-team/tslearn/pull/807', date: 'Nov 2026' },
-  { repo: 'scikit-learn-contrib/category_encoders', title: 'Fix SummaryEncoder missing set_output', href: 'https://github.com/scikit-learn-contrib/category_encoders/pull/562', date: 'Nov 2026' },
-  { repo: 'statsmodels/statsmodels', title: 'Return zero from the tricube kernel outside [-1, 1]', href: 'https://github.com/statsmodels/statsmodels/pull/10547', date: 'Oct 2026' },
-  { repo: 'pandas-dev/pandas', title: 'infer_freq did not infer semi-monthly frequencies', href: 'https://github.com/pandas-dev/pandas/pull/69464', date: 'Oct 2026' },
-  { repo: 'sktime/pytorch-forecasting', title: 'Fix tslib v2 static categorical/continuous feature mix-up', href: 'https://github.com/sktime/pytorch-forecasting/pull/2262', date: 'Oct 2026' },
-  { repo: 'statsmodels/statsmodels', title: 'Use chi2.sf for contingency table p-values', href: 'https://github.com/statsmodels/statsmodels/pull/10276', date: 'Sep 2026' },
-  { repo: 'sktime/sktime', title: 'Fix PeakTimeFeature on panel and hierarchical input', href: 'https://github.com/sktime/sktime/pull/10919', date: 'Sep 2026' },
-  { repo: 'sktime/sktime', title: 'Chronos2 truncation axis fix with a regression test', href: 'https://github.com/sktime/sktime/pull/9955', date: 'Apr 2026' },
-  { repo: 'holoviz/holoviews', title: 'Check for zero height in get_aspect to prevent ZeroDivisionError', href: 'https://github.com/holoviz/holoviews/pull/6779', date: 'Jan 2026' },
+export const contributions: OrgContributions[] = [
+  {
+    name: 'Microsoft',
+    count: 32,
+    repos: ['microsoft/msticpy', 'microsoft/FLAML', 'microsoft/tgrep', 'microsoft/SkillOpt', 'microsoft/garnet', 'microsoft/PyRIT', 'microsoft/debugpy'],
+    highlights: [
+      { title: 'FLAML: pick an AutoML model that meets the metric constraints', href: 'https://github.com/microsoft/FLAML/pull/1714' },
+      { title: 'Garnet: keep the expiration on in-place updates', href: 'https://github.com/microsoft/garnet/pull/2528' },
+    ],
+  },
+  {
+    name: 'Apache',
+    count: 13,
+    repos: ['apache/sedona-db', 'apache/paimon-rust', 'apache/iceberg-python', 'apache/hudi-rs'],
+    highlights: [
+      { title: 'PyIceberg: fix nanosecond precision loss in times', href: 'https://github.com/apache/iceberg-python/pull/5066' },
+      { title: 'Paimon Rust: enforce filters on BOOLEAN partitions', href: 'https://github.com/apache/paimon-rust/pull/1906' },
+    ],
+  },
+  {
+    name: 'Lance',
+    count: 13,
+    repos: ['lance-format/lance'],
+    highlights: [
+      { title: 'Apply the write_dataset schema to Arrow inputs', href: 'https://github.com/lance-format/lance/pull/11875' },
+      { title: 'Report out-of-bounds take indices clearly', href: 'https://github.com/lance-format/lance/pull/11705' },
+    ],
+  },
+  {
+    name: 'AWS',
+    count: 3,
+    repos: ['awslabs/llrt', 'aws/aws-cdk-cli'],
+    highlights: [
+      { title: 'LLRT: follow the spec for toJSON in JSON.stringify', href: 'https://github.com/awslabs/llrt/pull/2033' },
+      { title: 'CDK CLI: watch files outside the project directory', href: 'https://github.com/aws/aws-cdk-cli/pull/2306' },
+    ],
+  },
+  {
+    name: 'sktime',
+    count: 3,
+    repos: ['sktime/sktime', 'sktime/pytorch-forecasting'],
+    highlights: [
+      { title: 'Fix PeakTimeFeature on panel and hierarchical input', href: 'https://github.com/sktime/sktime/pull/10919' },
+      { title: 'pytorch-forecasting: fix tslib v2 feature mix-up', href: 'https://github.com/sktime/pytorch-forecasting/pull/2262' },
+    ],
+  },
+  {
+    name: 'pandas',
+    count: 2,
+    repos: ['pandas-dev/pandas'],
+    highlights: [
+      { title: 'Fix timedelta_range losing precision far from zero', href: 'https://github.com/pandas-dev/pandas/pull/72501' },
+      { title: 'Infer semi-monthly frequencies in infer_freq', href: 'https://github.com/pandas-dev/pandas/pull/69464' },
+    ],
+  },
+  {
+    name: 'statsmodels',
+    count: 2,
+    repos: ['statsmodels/statsmodels'],
+    highlights: [
+      { title: 'Use chi2.sf for contingency table p-values', href: 'https://github.com/statsmodels/statsmodels/pull/10276' },
+      { title: 'Return zero from the tricube kernel outside [-1, 1]', href: 'https://github.com/statsmodels/statsmodels/pull/10547' },
+    ],
+  },
+  {
+    name: 'Uber',
+    count: 1,
+    repos: ['uber/causalml'],
+    highlights: [
+      { title: 'CausalML: avoid integer overflow in the F and LR filters', href: 'https://github.com/uber/causalml/pull/1300' },
+    ],
+  },
+];
+
+/* Smaller sets of merged fixes, shown as chips */
+export const alsoMerged = [
+  { name: 'mpmath', repo: 'mpmath/mpmath' },
+  { name: 'cftime', repo: 'Unidata/cftime' },
+  { name: 'Netflix sureal', repo: 'Netflix/sureal' },
+  { name: 'PyTensor', repo: 'pymc-devs/pytensor' },
+  { name: 'PreliZ', repo: 'arviz-devs/preliz' },
+  { name: 'HoloViews', repo: 'holoviz/holoviews' },
+  { name: 'tslearn', repo: 'tslearn-team/tslearn' },
+  { name: 'category_encoders', repo: 'scikit-learn-contrib/category_encoders' },
+  { name: 'lmfit', repo: 'lmfit/lmfit-py' },
 ];
 
 /* Projects with open pull requests in review */
 export const inReview = [
   'Apache Arrow',
-  'Apache DataFusion',
+  'Redis',
   'CPython',
+  'React Yoga',
+  'Svelte',
+  'Ray',
   'OpenVINO',
-  'pandas',
-  'sktime',
-  'pytorch-forecasting',
-  'skpro',
-  'Lance',
-  'Nixtla utilsforecast',
-  'feature_engine',
+  'ONNX Runtime',
+  'boto3',
+  'h5py',
+  'SciPy',
+  'Jenkins',
+  'Ceph',
+  'Dask',
 ];
 
-export const contributionsLink =
-  'https://github.com/pulls?q=is%3Apr+author%3AChetansahney+is%3Amerged+-user%3AChetansahney';
+/* Search, not /pulls: that page needs a GitHub login */
+export const mergedPrsUrl = (repos: string[] = []) =>
+  'https://github.com/search?type=pullrequests&q=' +
+  encodeURIComponent(
+    ['is:pr is:merged author:Chetansahney', ...(repos.length ? repos.map((r) => `repo:${r}`) : ['-user:Chetansahney'])].join(' '),
+  );
